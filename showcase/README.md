@@ -6,6 +6,10 @@ The supplied Curved VHS Archive theme includes the 3D shelf, four original sprit
 
 This standalone showcase is additive. Existing application routes, backends and deployment settings are unchanged. Public archive: https://s-os-agency.github.io/S-OS/
 
+## Related project
+
+- [S/University Material Generation System — Builder88](./builder88-material-generation.md): checked reference to the live drafting workspace and its current integration boundary.
+
 Implemented by Codex.
 
 Owned and maintained by S/Agency by Seif Alsoub. Copyright © Seif Alsoub.
