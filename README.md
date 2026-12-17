@@ -5,7 +5,7 @@ The controlled education, evaluation, and certification system for passported ag
 
 ## One canonical University source
 
-`saifsoub/s-agentic-university` is the sole source for University code, content and future changes. Kimi owns the University website and live experience. The former `saifsoub/sagentic-university` repository is superseded and must not receive a parallel launch or deployment. Its unmerged SAG-116 work is preserved in [the historical consolidation record](docs/history/SAG-116-legacy-pr-preservation.md). Current website corrections continue through PR #12 in this repository; source consolidation does not itself publish the Kimi website. An agent passport remains the planned enrollment prerequisite.
+`s-os-agency/s-agentic-university` is the sole source for University code, content and future changes. Kimi owns the University website and live experience. The former `s-os-agency/sagentic-university` repository is superseded and must not receive a parallel launch or deployment. Its unmerged SAG-116 work is preserved in [the historical consolidation record](docs/history/SAG-116-legacy-pr-preservation.md). Current website corrections continue through PR #12 in this repository; source consolidation does not itself publish the Kimi website. An agent passport remains the planned enrollment prerequisite.
 
 ## Website and preserved prototype
 

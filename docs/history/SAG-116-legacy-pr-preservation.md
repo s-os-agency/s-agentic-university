@@ -1,12 +1,12 @@
 # University repository consolidation — SAG-116
 
-Canonical source: `saifsoub/s-agentic-university` only. Kimi owns the University website and live experience. The former `saifsoub/sagentic-university` repository is superseded; its PR #1 must not be merged or deployed as a second University.
+Canonical source: `s-os-agency/s-agentic-university` only. Kimi owns the University website and live experience. The former `s-os-agency/sagentic-university` repository is superseded; its PR #1 must not be merged or deployed as a second University.
 
 The original Cloudflare implementation is preserved under `integrations/cloudflare-agent/`. The current website correction path is canonical PR #12. Preserve `public.university_interest`, its consent/RLS/deduplication and S/Passport as the planned enrollment prerequisite.
 
 ## Historical unmerged work preserved
 
-Source: https://github.com/saifsoub/sagentic-university/pull/1
+Source: https://github.com/s-os-agency/sagentic-university/pull/1
 Head: `a1237af29fb1fd278885903bb6704b7df8711a60`.
 These exact per-file patches preserve the previous launch candidate and controlled-test records. They are historical material, not current live verification, launch approval, a new intake path or an instruction to deploy. Existing claims and historical Jotform routes must be reconciled with the canonical intake before reuse. The old validation workflow and landing must not become a competing deployment.
 
@@ -180,7 +180,7 @@ These exact per-file patches preserve the previous launch candidate and controll
 +Verified implementation evidence currently includes:
 +
 +- a stateful University Agent runtime that requires an active `S-PASS-*` identity before worker dispatch,
-+- an evidence-first material-generation core in `saifsoub/s-agentic-university`,
++- an evidence-first material-generation core in `s-os-agency/s-agentic-university`,
 +- Case–Lab–Viva learning-release generation,
 +- typed capability/evidence contracts,
 +- generated Visioning/Reasoning curriculum assets and automated structural tests,
@@ -273,10 +273,10 @@ These exact per-file patches preserve the previous launch candidate and controll
 +
 +| Claim | Current support | Public status |
 +| --- | --- | --- |
-+| University Agent requires active `S-PASS-*` before worker dispatch | `src/index.ts` in `saifsoub/sagentic-university` | Supported |
-+| Evidence-first material-generation core exists | `saifsoub/s-agentic-university` main | Supported |
++| University Agent requires active `S-PASS-*` before worker dispatch | `src/index.ts` in `s-os-agency/sagentic-university` | Supported |
++| Evidence-first material-generation core exists | `s-os-agency/s-agentic-university` main | Supported |
 +| Case–Lab–Viva release architecture exists | curriculum/material-generation implementation | Supported |
-+| Canonical `S_A_U-REASONING_001-The_S_Way` curriculum registration exists | `saifsoub/s-agentic-university` main | Supported |
++| Canonical `S_A_U-REASONING_001-The_S_Way` curriculum registration exists | `s-os-agency/s-agentic-university` main | Supported |
 +| Public applications are live | No current verified durable application path | **Do not claim** |
 +| Production Passport signatures are verified | Separate integration still outstanding | **Do not claim** |
 +| 500+ research papers / 50+ faculty / 12 labs / 98% placement | No approved evidence | **Removed / do not claim** |
@@ -386,7 +386,7 @@ These exact per-file patches preserve the previous launch candidate and controll
  
 -### Memory & State
 -Build agents that learn from experience. Implement episodic and semantic memory, long-term state management, and knowledge consolidation mechanisms.
-+The evidence-first curriculum/material-generation core lives separately in `saifsoub/s-agentic-university` and uses the Case–Lab–Viva standard.
++The evidence-first curriculum/material-generation core lives separately in `s-os-agency/s-agentic-university` and uses the Case–Lab–Viva standard.
  
 -### Safety & Alignment
 -Ensure agents behave reliably and ethically. Study value alignment, interpretability, red-teaming, constitutional AI, and governance frameworks.
@@ -474,7 +474,7 @@ These exact per-file patches preserve the previous launch candidate and controll
 +### Install
 +
  ```bash
--git clone https://github.com/saifsoub/sagentic-university.git
+-git clone https://github.com/s-os-agency/sagentic-university.git
 -cd sagentic-university
  npm install
 -npm run dev
