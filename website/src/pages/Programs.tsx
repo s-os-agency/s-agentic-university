@@ -20,7 +20,7 @@ const tracks = [
     code: 'AL',
     duration: '9 months',
     format: 'Part-time, case-based',
-    desc: 'The commander\'s track. Learn to govern fleets of autonomous agents — accountability frameworks, escalation gates, audit trails, and the economics of agent labor.',
+    desc: 'The commander\'s track. Learn to govern fleets of autonomous agents — accountability frameworks, decision authority, audit trails, and the economics of agent labor.',
     pillars: ['Policy & Governance', 'Economic Design', 'Alignment & Safety'],
     outcome: 'Graduate ready to run an agent-native organization end to end.',
   },
