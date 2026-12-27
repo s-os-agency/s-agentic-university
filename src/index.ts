@@ -79,7 +79,7 @@ const toolDefinitions = [
   },
   {
     name: 'decide_evidence',
-    description: 'Apply the frozen 70% plus independent-QA evidence gate without automatic activation.',
+    description: 'Calculate the 70% plus independent-QA assessment result without automatic activation.',
     inputSchema: { type: 'object', required: ['baselineScore', 'practicalScore', 'examScore', 'reliabilityScore', 'evidenceComplete', 'qaApproved'] },
   },
 ];
