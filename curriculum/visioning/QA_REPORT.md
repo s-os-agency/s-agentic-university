@@ -6,9 +6,9 @@
 - Scope: S_A_U-REASONING_001-The_S_Way, VT-102, VT-103, VT-201 and their generated release bundles
 - Decision: `FACULTY_QA_READY`
 
-## Gate results
+## Review results
 
-| Gate | Result | Evidence |
+| Review | Result | Evidence |
 |---|---|---|
 | Complete pathway map | PASS | Program manifest links all four sequenced courses |
 | Observable capability per course | PASS | Capability outcome and measurable outcomes in every blueprint |
@@ -37,5 +37,5 @@
 
 ## QA conclusion
 
-The curriculum and generated teaching/assessment materials are ready for faculty review and can be delivered independently of cohort enrollment. SAG-56 remains blocked only at learner identity/enrollment Gate 1; that blocker must not be used to withhold the curriculum release or to claim a worker assessment result.
+The curriculum and generated teaching/assessment materials are ready for faculty review and can be delivered independently of cohort enrollment. SAG-56 remains blocked only at learner identity/enrollment; that blocker must not be used to withhold the curriculum release or to claim a worker assessment result.
 
