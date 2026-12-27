@@ -86,7 +86,7 @@ export default function Admin() {
     );
   }, [listQuery.data, search]);
 
-  /* ─── Passcode gate ─── */
+  /* ─── Passcode sign-in ─── */
   if (!passcode) {
     return (
       <div className="min-h-[100dvh] flex items-center justify-center px-6 pt-24 pb-16">
