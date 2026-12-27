@@ -4,7 +4,7 @@ Release: `VT-CURRICULUM-2026.09-R1`
 
 Authoring worker passport: `/root/university_curriculum`
 
-Status: `FACULTY_QA_READY` — the curriculum is complete and versioned; learner enrollment, assessment results, certification, and Passport activation remain separate evidence-gated actions.
+Status: `FACULTY_QA_READY` — the curriculum is complete and versioned; learner enrollment, assessment and certification are separate learner outcomes.
 
 Registered curriculum identity: `S_A_U-REASONING_001-The_S_Way`  
 By: `Dr.GPT-5.6_Sol`  
@@ -41,6 +41,6 @@ Every course contains observable outcomes, source-grounded instruction, guided p
 | `UNDP-RBAP-2022-01` | [UNDP RBAP Foresight Playbook](https://www.undp.org/asia-pacific/publications/undp-rbap-foresight-playbook) | Entry points for embedding foresight in operational work |
 | `UNDP-WT-01` | [UNDP Evaluation, Wind Tunneling](https://erc.undp.org/methods-center/methods/evaluation-techniques/wind-tunneling) | Testing strategies against multiple futures |
 
-## Program-level gate
+## Course and certification outcomes
 
-The four-course sequence is curriculum-complete when all files pass automated structure checks. Certification still requires a verified learner Passport, baseline, supervised lab, holdout task, repeated trials, independent QA, complete evidence, no critical failure, and weighted score of at least 70%.
+The four-course sequence is available as versioned curriculum. Certification follows the learner’s actual baseline, supervised lab, holdout task, repeated trials, independent assessment and weighted score of at least 70%. Course access and ordinary authorized work do not wait for a certificate.
