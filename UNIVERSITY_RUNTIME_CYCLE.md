@@ -1,13 +1,13 @@
 # University Runtime Cycle
 
 ## Purpose
-Operate the University as the education and certification gate for passported Agency workers.
+Operate the University as an education, professional development and certification service for Agency workers. Learning and ordinary authorized work can proceed independently.
 
 ## First cohort
 Visioning Team.
 
 ## Invariant cycle
-1. Worker identity + passport eligibility check
+1. Identify the learner/worker and their learning objectives
 2. Baseline competency measurement
 3. Curriculum and learning material assignment
 4. Practical lab
@@ -16,7 +16,7 @@ Visioning Team.
 7. Evidence + provenance package
 8. Independent QA decision
 9. Certification record
-10. Passport activation handoff only on PASS
+10. Optional certification handoff to the worker's existing systems
 11. Linear closure with evidence and blockers
 
 ## Seven operating roles
@@ -26,7 +26,7 @@ Visioning Team.
 - Instructor — conducts targeted teaching and practical coaching
 - Assessment Designer — builds role-specific exams and labs
 - QA & Performance Evaluator — independently scores quality, performance delta, evidence completeness, and confidence
-- Registrar / Passport Handoff — records certification and sends activation eligibility to Agent Passport
+- Registrar — records certification and communicates results to the worker's existing authorized systems
 
 ## Required worker evidence
 Every worker record must include:
@@ -42,7 +42,7 @@ Every worker record must include:
 - QA finding and confidence
 - pass / fail result
 - certificate / transcript record
-- passport ID and activation handoff state
+- learner identity and optional certification handoff state
 - blockers, conflicts, or exceptions
 
 ## Performance measures
@@ -56,24 +56,20 @@ At minimum:
 - tool / workflow efficiency where observable
 - post-training change versus baseline
 
-## Gate rule
-No worker is activation-ready because training was merely completed. Activation eligibility requires BOTH:
-1. PASS from the assessment + QA process, and
-2. complete auditable evidence.
-
-Failure at any gate returns the worker to targeted remediation, followed by a new assessment run. Previous attempts remain part of the provenance record.
+## Certification
+Record results accurately. Certification is awarded when the learner meets the course assessment requirements with supporting evidence. Remediation follows a weak result. This is an educational distinction, not a restriction on ordinary authorized work or the release of course materials.
 
 ## Documentation contract
 The execution package is three-layered:
-- PRE: intent, required outcome, worker baseline, passport state, expected evidence.
+- PRE: intent, required outcome, worker baseline and expected evidence.
 - DURING: material used, actions taken, lab/exam execution, measurements, exceptions and evidence.
-- POST: each worker records a concise result summary; QA consolidates performance and evidence; Registrar records certification and activation decision.
+- POST: each worker records a concise result summary; QA consolidates performance and evidence; Registrar records certification.
 
 ## Systems of record
 - GitHub: implementation, schemas, versioned education runtime contract and technical evidence.
 - Linear: canonical execution and closure record for University work.
 - monday.com: live operational orchestration where permissions allow.
-- Agent Passport: identity, status, capabilities and final activation gate.
+- Existing worker identity systems: optional exchange of certification records, where already connected.
 
 ## Current execution state — 2026-08-26
 - Visioning Team selected as first cohort.
