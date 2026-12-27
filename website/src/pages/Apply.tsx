@@ -146,7 +146,7 @@ export default function Apply() {
             Application received
           </h6>
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-white mb-6">
-            Welcome to the gates, {form.firstName}.
+            Welcome to S/University, {form.firstName}.
           </h1>
           <p className="text-white/70 text-lg mb-3">
             Your application for the <span className="text-[#f5b041]">Spring 2027</span> cohort is
