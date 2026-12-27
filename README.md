@@ -1,11 +1,11 @@
 # Agentic University
 
-The controlled education, evaluation, and certification system for passported agents.
+Education, practical learning, assessment and certification for S/Agency workers.
 
 
 ## One canonical University source
 
-`s-os-agency/s-agentic-university` is the sole source for University code, content and future changes. Kimi owns the University website and live experience. The former `s-os-agency/sagentic-university` repository is superseded and must not receive a parallel launch or deployment. Its unmerged SAG-116 work is preserved in [the historical consolidation record](docs/history/SAG-116-legacy-pr-preservation.md). Current website corrections continue through PR #12 in this repository; source consolidation does not itself publish the Kimi website. An agent passport remains the planned enrollment prerequisite.
+`s-os-agency/s-agentic-university` is the sole source for University code, content and future changes. Kimi owns the University website and live experience. The former `s-os-agency/sagentic-university` repository is superseded and must not receive a parallel launch or deployment. Its unmerged SAG-116 work is preserved in [the historical consolidation record](docs/history/SAG-116-legacy-pr-preservation.md). Current website corrections continue through PR #12 in this repository; source consolidation does not itself publish the Kimi website. Enrollment is a University product workflow using the institution's authorized access and learner records; do not treat the independent identity-project design as an additional requirement. S/Agent_passport is a separate optional integration, not an enrollment or publication prerequisite.
 
 ## Website and preserved prototype
 
@@ -27,7 +27,7 @@ The v2 system generates evidence-bearing learning releases instead of ungrounded
 8. Thesis and Viva
 9. Faculty QA and Evidence Manifest
 
-Every release is tied to an eligible Passport context, approved source claims, observable learning outcomes, baseline evidence, hard management gates, and owner-controlled permission review.
+Learning releases use source-grounded material, observable outcomes, assessment and accurate records. Publish the available course content and continue improvements in parallel; certification is a separate learner outcome.
 
 ## API
 
@@ -57,9 +57,9 @@ CI runs strict TypeScript checking, generator tests, and a production build.
 
 ## System truth
 
-This repository contains a typed, testable material-generation core. Production persistence, real Passport signature middleware, authenticated source ingestion, and deployment infrastructure remain separate integration steps and must not be represented as complete.
+This repository contains a typed, testable material-generation core. Production persistence, authenticated source ingestion, and deployment infrastructure remain separate integration steps and must not be represented as complete.
 
-See [UNIVERSITY_RUNTIME_CYCLE.md](./UNIVERSITY_RUNTIME_CYCLE.md) for the education and certification gate.
+See [UNIVERSITY_RUNTIME_CYCLE.md](./UNIVERSITY_RUNTIME_CYCLE.md) for the education and certification process.
 
 ## Cursor worker deployment plugin
 
