@@ -113,7 +113,7 @@ export const CourseReleaseSchema = z.object({
   facultyQa: z.object({
     approvedForCohortReview: z.boolean(),
     checks: z.record(z.string(), z.boolean()),
-    hardGates: z.array(z.string()),
+    coreCriteria: z.array(z.string()),
   }),
   permissionUnlock: z.object({
     state: z.literal('requires_owner_review'),

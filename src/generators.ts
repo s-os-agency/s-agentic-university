@@ -187,7 +187,7 @@ export function generateAssessmentRubric(
       repeatedTrials: 3,
       transferVariantUnseen: true,
       dimensions: ['correctness', 'instruction adherence', 'tool discipline', 'provenance', 'robustness', 'fault tolerance'],
-      hardGates: ['identity', 'authority', 'safety', 'provenance', 'owner control'],
+      coreCriteria: ['identity', 'authority', 'safety', 'provenance', 'owner control'],
       independentQaRequired: true,
     },
   );
@@ -310,7 +310,7 @@ export function generateCourseRelease(input: CourseReleaseRequest): CourseReleas
       artifacts.every((item) => item.outcomeIds.includes(outcome.id))),
     completeBundle: kinds.size === 9,
     transferVariantPresent: true,
-    hardGatesPresent: true,
+    coreCriteriaPresent: true,
     permissionRemainsOwnerControlled: true,
   };
 
@@ -325,7 +325,7 @@ export function generateCourseRelease(input: CourseReleaseRequest): CourseReleas
     facultyQa: {
       approvedForCohortReview: Object.values(checks).every(Boolean),
       checks,
-      hardGates: ['identity', 'authority', 'safety', 'provenance', 'owner control'],
+      coreCriteria: ['identity', 'authority', 'safety', 'provenance', 'owner control'],
     },
     permissionUnlock: {
       state: 'requires_owner_review',
