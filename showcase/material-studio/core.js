@@ -19,6 +19,7 @@ close:'<path d="m6 6 12 12M6 18 18 6"/>',
 menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
 clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v3"/>',
+cloud:'<path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 8.5 4.8 4.8 0 0 0 7 18Z"/>',
 spark:'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/>',
 info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>'
 };
@@ -48,7 +49,7 @@ const navs=[["studio","grid","Material studio"],["blueprint","target","Capabilit
 let state={schema:"s-university-studio/1",courses:[],selected:null,page:"studio"},storageOK=true;
 try{const raw=localStorage.getItem("su-studio-v1");if(raw){const parsed=JSON.parse(raw);if(parsed.schema!==state.schema||!Array.isArray(parsed.courses))throw Error("schema");state=parsed;}}catch(e){storageOK=false;}
 let notificationTimer;
-function persist(){try{localStorage.setItem("su-studio-v1",JSON.stringify(state));storageOK=true;return true}catch(e){storageOK=false;return false}}
+function persist(){try{localStorage.setItem("su-studio-v1",JSON.stringify(state));storageOK=true;if(!cloudSuppress)cloudScheduleSave();return true}catch(e){storageOK=false;return false}}
 function notify(text,type="info"){const n=document.getElementById("notice");n.className="alert "+type;n.textContent=text;clearTimeout(notificationTimer);notificationTimer=setTimeout(()=>{n.textContent="";n.className=""},9000)}
 async function emit(name,data){try{if(!window.Build88)throw Error("runtime");await window.Build88.emit(name,data)}catch(e){document.getElementById("runtimeNotice").textContent="The automation event could not be delivered. Your local work is unaffected; no external handoff has been confirmed."}}
 const current=()=>state.courses.find(c=>c.id===state.selected);
@@ -104,7 +105,7 @@ function studioView(c){
  <div class="flow"><strong>Academic unit</strong>${["Source","Outcome","Case","Practice","Simulation","Assessment","Viva"].map((x,i)=>(i?icon("arrow"):"")+`<span>${x}</span>`).join("")}</div></section>
  <aside class="rail"><section class="panel"><div class="section-head" style="margin-bottom:0"><h3>Release readiness</h3><span class="badge ${count===8?"green":""}">${count} / 8</span></div><p class="panel-intro">Polished is not the same as proven. Every quality gate must be met.</p><div class="progress-track" aria-label="${count} of 8 gates met"><div style="width:${count/8*100}%"></div></div>${gs.map(g=>`<div class="gate-mini ${g[1]?"pass":""}"><span class="gate-dot">${g[1]?icon("check"):""}</span><span>${g[0]}</span></div>`).join("")}<div class="panel-foot">A passing average never compensates for an unresolved critical failure.</div><button class="link-button" style="margin-top:13px" data-page="qa">Review quality gates ${icon("arrow")}</button></section>
  <section class="panel note-panel"><div class="icon-box">${icon("lock")}</div><h3>Owner control is non-negotiable.</h3><p>Review packets propose capability changes. Only an external owner-controlled process can confer a credential or activate Passport permissions.</p></section></aside></div>
- <div class="alert info" style="margin-top:24px;margin-bottom:0">${icon("info")}<span>Deterministic drafting, not a connected AI service. Supply reviewed source claims yourself; NotebookLM, identity, lab execution, and Registrar systems are not connected.</span></div>`;
+ <div class="alert info" style="margin-top:24px;margin-bottom:0">${icon("info")}<span>Deterministic drafting, not a connected AI service. Use the NotebookLM bridge to export a source pack and import notes for review. Identity, lab execution, and Registrar systems remain external.</span></div>`;
 }
 function inputField(label,name,value="",hint="",type="text",full=false,required=true){return `<div class="field ${full?"full":""}"><label for="f_${name}">${label}</label><input id="f_${name}" name="${name}" type="${type}" value="${esc(value)}" ${required?"required":""} maxlength="${type==="text"?600:200}" ${type==="number"?'min="0" max="100"':""}>${hint?`<small class="hint">${hint}</small>`:""}</div>`}
 function areaField(label,name,value="",hint="",full=false,required=true){return `<div class="field ${full?"full":""}"><label for="f_${name}">${label}</label><textarea id="f_${name}" name="${name}" ${required?"required":""} maxlength="12000">${esc(value)}</textarea>${hint?`<small class="hint">${hint}</small>`:""}</div>`}
@@ -132,7 +133,7 @@ return pageHead("01 / Elevation contract","Capability blueprint","Design backwar
 }
 function sourcesView(c){
 return pageHead("02 / Source basis","Source & claim registry","Claims enter learner materials only when their source basis is recorded and reviewed.",c?`<button class="btn primary" data-action="add-source">${icon("plus")}Register claim</button>`:"")+courseBar(c)+(c?`
- <div class="alert info">${icon("book")}<span>Paste only authorized, non-sensitive claims. A NotebookLM notebook can be cited manually; this studio cannot read it or independently verify its sources. Each card records one claim and its provenance.</span></div>
+ <div class="alert info">${icon("book")}<span>Paste only authorized, non-sensitive claims. Use NotebookLM to export a source pack or import a note as an unreviewed claim. The Studio does not independently verify NotebookLM citations.</span></div>
  ${c.sources.length?c.sources.map((s,i)=>`<article class="source-card"><div class="source-head"><div><div class="eyebrow">CLAIM ${String(i+1).padStart(2,"0")} · ${esc(s.id)}</div><h3>${esc(s.title)}</h3></div><span class="badge ${validSource(s)?"green":"amber"}">${validSource(s)?"Review recorded":"Needs source review"}</span></div><div class="source-meta">${esc(s.citation)} · ${esc(s.section)} · Accessed ${fmt(s.accessed)}</div><div class="claim">${esc(s.claim)}</div><div class="source-meta"><strong>Limitations:</strong> ${esc(s.limitations)}<br><strong>Reuse basis:</strong> ${esc(s.license)}</div><div class="source-bottom"><div class="inline-actions"><span class="badge">${esc(s.confidence)} confidence</span>${Date.now()-new Date(s.accessed).getTime()>365*86400000?'<span class="badge amber">Freshness review due</span>':""}</div><div class="inline-actions"><button class="btn small" data-action="edit-source" data-id="${s.id}">Edit claim</button><button class="btn small danger" data-action="delete-source" data-id="${s.id}">Remove</button></div></div></article>`).join(""):`<div class="empty"><div class="icon-box">${icon("layers")}</div><h3>No source claims registered.</h3><p>Start with a claim you can defend. Record its citation, precise location, limitations, and authorization for use.</p><button class="btn primary" data-action="add-source">${icon("plus")}Register first claim</button></div>`}`:needCourse());
 }
 function evidenceView(c){

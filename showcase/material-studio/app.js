@@ -70,11 +70,11 @@ Preserves versioned artifacts, lineage, and downloadable snapshots.
 WHAT REQUIRES AN EXTERNAL PROCESS
 Identity, admission, owner and Passport verification.
 Source verification and semantic claim checking.
-AI authoring or live NotebookLM access.
+AI authoring or direct NotebookLM API access.
 Actual agent execution and secure holdout delivery.
 Authenticated faculty approval, certification, and permission activation.
 SECURITY & PERSISTENCE
-This is a personal device tool, not a multi-user registrar or an access-control system. Local records are editable by the device holder and are not cryptographically signed. Use only non-sensitive data. Browser storage is not a backup; export regularly.</pre>`,true);
+This is a personal drafting tool, not a registrar or an access-control system. Local records are editable by the device holder and are not cryptographically signed. Optional cloud workspaces are private to the signed-in account when the service is available. Use only non-sensitive data and export regular backups.</pre>`,true);
 }
 document.addEventListener("click",e=>{
 const el=e.target.closest("[data-action],[data-page]");if(!el)return;
@@ -85,6 +85,17 @@ case "menu":{const open=document.getElementById("sidebar").classList.toggle("ope
 case "close":closeModal();break;
 case "new":newCourse();break;
 case "standard":standardModal();break;
+case "cloud":cloudModal();break;
+case "cloud-sync":cloudSyncNow();break;
+case "cloud-download":cloudDownloadLatest();break;
+case "cloud-use-remote":cloudUseRemote();break;
+case "cloud-use-local":cloudUseLocal();break;
+case "cloud-signout":cloudSignOut();break;
+case "cloud-delete":cloudDeleteCopy();break;
+case "notebooklm":notebookLMModal(c);break;
+case "notebook-pack":notebookDownloadPack(c);break;
+case "notebook-open":notebookOpen();break;
+case "notebook-import":notebookImportModal(c);break;
 case "add-source":if(c)sourceModal();break;
 case "edit-source":sourceModal(id);break;
 case "delete-source":if(confirm("Remove this claim from the active registry? Current drafts will become stale; prior artifact and release snapshots are retained.")){mutate(c,()=>{c.sources=c.sources.filter(s=>s.id!==id)});render();saved("The claim was removed from the active source registry.")}break;
@@ -100,13 +111,23 @@ case "export-release":{const r=c.releases.find(x=>x.id===id);download("S-Univers
 case "next-version":if(confirm("Start the next course version? Existing snapshots remain unchanged. Current inputs and evidence are retained for review, while drafts and faculty attestations must be refreshed.")){mutate(c,()=>{c.version++;c.review={conclusion:""};c.history.push(...Object.values(c.artifacts).flat().map(a=>({...a,status:"superseded"})));c.artifacts={}});go("blueprint");saved("The next course version is open. Review retained evidence for continued relevance before regenerating.")}break;
 }
 });
-document.addEventListener("change",e=>{if(e.target.id==="courseSelect"){state.selected=e.target.value;persist();render()}});
-document.addEventListener("submit",e=>{
-const f=e.target;if(!["newCourseForm","blueprintForm","sourceForm","trialForm","qaForm"].includes(f.id))return;
+document.addEventListener("change",async e=>{
+if(e.target.id==="courseSelect"){state.selected=e.target.value;persist();render();return}
+if(e.target.id==="notebookFile"){try{await notebookReadFile(e.target.files?.[0])}catch(error){notify(error.message||"The note file could not be read.","error");e.target.value=""}}
+});
+document.addEventListener("submit",async e=>{
+const f=e.target;if(!["newCourseForm","blueprintForm","sourceForm","trialForm","qaForm","cloudSignInForm","notebookImportForm"].includes(f.id))return;
 e.preventDefault();if(!f.reportValidity())return;
 const fd=new FormData(f),v=k=>String(fd.get(k)||"").trim(),c=current();
 const reject=msg=>{let box=f.querySelector(".form-error");if(!box){box=document.createElement("div");box.className="alert error form-error";box.setAttribute("role","alert");f.prepend(box)}box.textContent=msg;box.scrollIntoView({block:"nearest"})};
 if([...f.querySelectorAll("[required]")].some(el=>!el.value.trim()))return reject("Please complete each required field with meaningful, non-blank text.");
+if(f.id==="cloudSignInForm"){
+const email=v("email"),button=f.querySelector('[type="submit"]');button.disabled=true;
+try{await cloudSendMagicLink(email);openModal("Check your email",`<p>A sign-in link was sent to <strong>${esc(email)}</strong>. Open it in this browser to connect your private workspace.</p><div class="alert info">${icon("info")}<span>Your local work stays on this device while you wait. If the cloud has a different copy, you will choose which one to keep.</span></div><div class="form-actions"><button class="btn primary" data-action="close">Back to the Studio</button></div>`)}catch(error){button.disabled=false;reject(cloudError(error))}return;
+}
+if(f.id==="notebookImportForm"){
+const s=notebookImportedClaim(c,v);mutate(c,()=>c.sources.push(s));closeModal();go("sources");saved("NotebookLM note imported as an unreviewed claim. Verify its original citations before approval.");return;
+}
 if(f.id==="newCourseForm"){
 const t=now(),course={id:uid("CRS"),contract:"CapabilityBlueprint",title:v("title"),owner:v("owner"),reviewer:v("reviewer"),risk:v("risk"),version:1,revision:1,created:t,updated:t,agent:"",role:"",rank:"",tools:"",memory:"",authority:"",approval:"",prerequisites:"",outcomes:"",practice:"",criteria:"",capstone:"",transfer:"",sources:[],trials:[],artifacts:{},history:[],releases:[],review:{conclusion:""}};
 state.courses.push(course);state.selected=course.id;persist();closeModal();go("blueprint");saved("Course created. Define the capability and authority contract next.");emit("course_created",{course_id:course.id,risk_tier:course.risk});return;
@@ -135,3 +156,4 @@ mutate(c,()=>{c.review={...Object.fromEntries(Object.keys(qaLabels).map(k=>[k,fd
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal"){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal()}});
 hydrateIcons();render();
 if(!storageOK)notify("Browser storage could not be loaded. Work is available in this tab, but may not persist. Export regularly; existing unreadable storage has not been cleared.","error");
+cloudBootstrap();
