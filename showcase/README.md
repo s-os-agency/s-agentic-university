@@ -8,7 +8,7 @@ This standalone showcase is additive. Existing application routes, backends and 
 
 ## Related project
 
-- [S/University Material Generation System — Builder88](./builder88-material-generation.md): checked reference to the live drafting workspace and its current integration boundary.
+- [S/University Material Generation System — Builder88](./builder88-material-generation.md): source and integration notes for the standalone Material Studio in [`material-studio/index.html`](./material-studio/index.html). The VHS showcase above is unchanged.
 
 Implemented by Codex.
 

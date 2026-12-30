@@ -1,19 +1,24 @@
 # S/University Material Generation System — Builder88 project
 
 - Live Builder88 project: https://builder88.io/a/s-university-material-generation-kxcv
-- Checked: 7 December 2026
+- Standalone source: [`material-studio/index.html`](./material-studio/index.html)
+- Source imported and checked: 30 December 2026
 - Canonical University repository: https://github.com/s-os-agency/s-agentic-university
 
-## What was checked
+## What is included
 
-The project page loads as a local drafting workspace for S/University. Its interface presents a nine-generator workflow covering source claims, capability blueprints, decision cases, scholar notes, labs and simulations, assessment, remediation, thesis/viva, and faculty QA. It also exposes source registry, performance evidence, faculty review, and release-readiness gates.
+The repository now preserves the Material Studio as a standalone browser workspace. It covers the nine-generator workflow: source claims, capability blueprints, decision cases, scholar notes, labs and simulations, assessment, remediation, thesis/viva, and faculty QA. It also includes performance evidence, review records, versioned review packets, and JSON/text exports.
 
-The first-run workspace is empty: no course is selected, no source claims or linked outcomes are recorded, and the visible readiness panel shows 0 of 8 gates met.
+Open `material-studio/index.html` in a browser. No build, framework, credentials, or server is required. Keep `index.html`, `styles.css`, `core.js`, `generators.js`, and `app.js` together.
+
+The Builder88 parent-frame bridge was removed during import. The application uses native browser storage under `su-studio-v1`; its source was separated into page, style, workspace, generator, and interaction files without changing the product workflow. The existing VHS showcase at `showcase/index.html` is unchanged.
+
+The first-run workspace is empty: no course, source claims, linked outcomes, generated artifacts, performance records, or review snapshots are preloaded.
 
 ## Current integration boundary
 
-The page describes itself as deterministic drafting rather than a connected AI service. It states that NotebookLM, identity, lab execution, and Registrar systems are not connected. Workspace data is stored in the browser on the current device; the page recommends exporting a backup before clearing browser data and using only non-sensitive or synthetic material.
+This is deterministic drafting, not a connected AI service. NotebookLM, identity and Passport verification, lab execution, Registrar systems, and external automation are not connected. Workspace data stays in the current browser and does not sync across devices. Use only non-sensitive or synthetic material and export a backup before clearing browser data.
 
-This record links the live project and captures the observed state. It does not claim that Builder88 source code, local workspace data, or production integrations have been imported into this repository.
+The imported source does not replace the University runtime or website and does not deploy a public service. Local review records are editable attestations, not authenticated faculty approval, certification, or permission activation.
 
 Owned and maintained by S/Agency by Seif Alsoub. Copyright © Seif Alsoub.
