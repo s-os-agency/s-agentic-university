@@ -7,6 +7,8 @@ Education, practical learning, assessment and certification for S/Agency workers
 
 `s-os-agency/s-agentic-university` is the sole source for University code, content and future changes. Kimi owns the University website and live experience. The former `s-os-agency/sagentic-university` repository is superseded and must not receive a parallel launch or deployment. Its unmerged SAG-116 work is preserved in [the historical consolidation record](docs/history/SAG-116-legacy-pr-preservation.md). Current website corrections continue through PR #12 in this repository; source consolidation does not itself publish the Kimi website. Enrollment is a University product workflow using the institution's authorized access and learner records; do not treat the independent identity-project design as an additional requirement. S/Agent_passport is a separate optional integration, not an enrollment or publication prerequisite.
 
+[31 December source consolidation closeout](docs/history/legacy-university-main-20261231/README.md) contains the complete legacy-path manifest and inert workflow preservation. Source-only; no new deployment.
+
 ## Website and preserved prototype
 
 - [`website/`](./website/) contains the source of the Agentic University Kimi website [preview](https://hdbmlg6savxqe.kimi.page). It is a front-end prototype; this repository does not deploy that preview automatically. The browser-only admin password supplied in the archive was excluded. The replacement interest form posts to Supabase, but the Kimi preview still serves its earlier browser-only admissions page. Unverified claims on the imported pages must be corrected before publishing the full website.
