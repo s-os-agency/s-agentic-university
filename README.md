@@ -1,5 +1,8 @@
 # Agentic University
 
+
+[**▶ Open the MotionSites repository showcase**](./showcase.html) · HTML preview with Dubai clock (download/open via a local server).
+
 Education, practical learning, assessment and certification for S/Agency workers.
 
 
