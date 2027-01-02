@@ -1,0 +1,106 @@
+{
+  "canonical": {
+    "repo": "s-os-agency/s-agentic-university",
+    "head": "7bcf6d68e59af998ec2a1a2851b1eb0f9f4d4a9b",
+    "blob_count": 175
+  },
+  "legacy": {
+    "repo": "s-os-agency/sagentic-university",
+    "head": "a150650550eaa05deabbd06b42f656622b45622f",
+    "blob_count": 11
+  },
+  "audit": {
+    "worker": "migration-auditor",
+    "worker_source": "s-os-agency/s-cloudflare-workers@87341be24068468de442d3fdd2bf42db9196bc2b/fleet/workers/migration-auditor.mjs",
+    "actual_result": {
+      "worker": "migration-auditor",
+      "status": "needs-attention",
+      "metrics": {
+        "items": 186,
+        "duplicates": 8,
+        "invalidMergeTargets": 0,
+        "missingSource": 0,
+        "invalidDecision": 0
+      }
+    }
+  },
+  "entries": [
+    {
+      "path": ".gitignore",
+      "legacy_blob_sha": "16c6631b0e64b71483329c048db06bb71ce6b027",
+      "disposition": "identical",
+      "canonical_or_archive_path": ".gitignore",
+      "canonical_preexisting_blob_sha": "16c6631b0e64b71483329c048db06bb71ce6b027"
+    },
+    {
+      "path": "AGENTS.md",
+      "legacy_blob_sha": "d1e498ff9ec9e3bbe005adb677de54e25fb7da60",
+      "disposition": "superseded by stronger owner policy",
+      "canonical_or_archive_path": "AGENTS.md",
+      "canonical_preexisting_blob_sha": "bff980d32823c24102da44d96f7b97d2cb2760cb"
+    },
+    {
+      "path": "README.md",
+      "legacy_blob_sha": "1e91966bb5e9c688f630348e4336361268bddaf9",
+      "disposition": "legacy redirect; canonical README is source",
+      "canonical_or_archive_path": "README.md",
+      "canonical_preexisting_blob_sha": "b78dbb3bde5e8a21c1e7fe4fe4783ae8e5c80d1b"
+    },
+    {
+      "path": "docs/AGENT_EXECUTION.md",
+      "legacy_blob_sha": "3719168912e6cdaec8be1cc23f9dc738785a2681",
+      "disposition": "legacy non-launch closure record preserved inert",
+      "canonical_or_archive_path": "docs/history/legacy-university-main-20261231/AGENT_EXECUTION.md.txt",
+      "canonical_preexisting_blob_sha": null
+    },
+    {
+      "path": "package.json",
+      "legacy_blob_sha": "71f7acf751d3fc278a07d6bd2a019cf86d2b2244",
+      "disposition": "byte-identical Cloudflare preservation",
+      "canonical_or_archive_path": "integrations/cloudflare-agent/package.json",
+      "canonical_preexisting_blob_sha": "71f7acf751d3fc278a07d6bd2a019cf86d2b2244"
+    },
+    {
+      "path": "showcase/README.md",
+      "legacy_blob_sha": "e84bd9b512edd843bf7ff98989b924a0714dc335",
+      "disposition": "canonical adds Material Studio reference",
+      "canonical_or_archive_path": "showcase/README.md",
+      "canonical_preexisting_blob_sha": "a3dad138a2619ae10c48bec296a3242b7bd390b1"
+    },
+    {
+      "path": "showcase/index.html",
+      "legacy_blob_sha": "e0400db3bce3f9b35c7d20bf16f0e3deeedd3e10",
+      "disposition": "canonical showcase title updated; same design",
+      "canonical_or_archive_path": "showcase/index.html",
+      "canonical_preexisting_blob_sha": "1617456a5571347bde666b2c228233b90080830d"
+    },
+    {
+      "path": "src/index.ts",
+      "legacy_blob_sha": "33a9d405d41ef46fa2fdc4fd7ecd3571640a9fe7",
+      "disposition": "byte-identical Cloudflare preservation",
+      "canonical_or_archive_path": "integrations/cloudflare-agent/src/index.ts",
+      "canonical_preexisting_blob_sha": "33a9d405d41ef46fa2fdc4fd7ecd3571640a9fe7"
+    },
+    {
+      "path": ".github/workflows/deploy-cloudflare.yml",
+      "legacy_blob_sha": "7699ed731bf92d9ba1be6480fdfee6a1759e2b08",
+      "disposition": "inert historical snapshot; do not activate",
+      "canonical_or_archive_path": "docs/history/legacy-university-main-20261231/deploy-cloudflare.yml.txt",
+      "canonical_preexisting_blob_sha": null
+    },
+    {
+      "path": ".github/workflows/zero-token-heartbeat.yml",
+      "legacy_blob_sha": "cd912101f3546e30cae49f96da73d6d657c1b66c",
+      "disposition": "inert historical snapshot; do not activate",
+      "canonical_or_archive_path": "docs/history/legacy-university-main-20261231/zero-token-heartbeat.yml.txt",
+      "canonical_preexisting_blob_sha": null
+    },
+    {
+      "path": "wrangler.jsonc",
+      "legacy_blob_sha": "73fe84c101df5ce6f4cdd57538ce9544cf597f20",
+      "disposition": "byte-identical Cloudflare preservation",
+      "canonical_or_archive_path": "integrations/cloudflare-agent/wrangler.jsonc",
+      "canonical_preexisting_blob_sha": "73fe84c101df5ce6f4cdd57538ce9544cf597f20"
+    }
+  ]
+}
